@@ -1,5 +1,5 @@
 {
- "updated": "27.11.2026 14:47",
+ "updated": "02.12.2026 14:51",
  "puhvet": 70,
  "puhvet_w": 46,
  "dates": {
@@ -146,25 +146,25 @@
   {
    "n": "2D",
    "t": 19,
-   "p": 2,
+   "p": 4,
    "m": 2,
-   "mv": 2,
+   "mv": 1,
    "d": 3,
    "b": 0,
    "h": 0,
    "gv": 0,
    "pn": 0,
    "ved": 0,
-   "tpv": 3,
+   "tpv": 2,
    "tt": 0,
    "me": 0,
    "v": 2,
    "jp": 2,
    "vr": 0,
-   "mt": "3x isegi mitte LV tooted täiesti piimavaba",
+   "mt": "2x isegi mitte LV tooted täiesti piimavaba (üks püreeritud ja teine tavaline)",
    "ml": [
     [
-     "Täielik piimavaba (3)",
+     "Täielik piimavaba (2)",
      "Eri dieedid.docx: 3*LV – ei tarbi isegi LV tooteid. täiesti piimavaba ja laktoosivaba"
     ]
    ]
