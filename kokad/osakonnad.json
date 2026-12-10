@@ -1,5 +1,5 @@
 {
- "updated": "03.12.2026 15:20",
+ "updated": "10.12.2026 08:33",
  "puhvet": 70,
  "puhvet_w": 46,
  "dates": {
@@ -42,7 +42,8 @@
      "Valgurikas lisapala (VR) (1)",
      ""
     ]
-   ]
+   ],
+   "gm": []
   },
   {
    "n": "2A/1",
@@ -73,6 +74,9 @@
      "",
      1
     ]
+   ],
+   "gm": [
+    "Püreeritud: lisandina keefir"
    ]
   },
   {
@@ -94,7 +98,8 @@
    "jp": 0,
    "vr": 0,
    "mt": "",
-   "ml": []
+   "ml": [],
+   "gm": []
   },
   {
    "n": "2A/3",
@@ -120,7 +125,8 @@
      "Valgurikas lisapala (VR) (1)",
      ""
     ]
-   ]
+   ],
+   "gm": []
   },
   {
    "n": "2B",
@@ -141,7 +147,8 @@
    "jp": 3,
    "vr": 0,
    "mt": "",
-   "ml": []
+   "ml": [],
+   "gm": []
   },
   {
    "n": "2D",
@@ -167,6 +174,10 @@
      "Täielik piimavaba (2)",
      "Eri dieedid.docx: 3*LV – ei tarbi isegi LV tooteid. täiesti piimavaba ja laktoosivaba"
     ]
+   ],
+   "gm": [
+    "Üldtoit: [PV] täiesti piimavaba ja laktoosivaba",
+    "Püreeritud: (neelamisraskused-peab olema täiesti tükivaba, ei sobi üldse tatar, riis), (PV ja LV)"
    ]
   },
   {
@@ -188,7 +199,10 @@
    "jp": 3,
    "vr": 0,
    "mt": "",
-   "ml": []
+   "ml": [],
+   "gm": [
+    "Püreeritud: 6 SÖÖDAME"
+   ]
   },
   {
    "n": "3B",
@@ -209,7 +223,8 @@
    "jp": 3,
    "vr": 0,
    "mt": "tatrapuder iga päev 1 ports",
-   "ml": []
+   "ml": [],
+   "gm": []
   },
   {
    "n": "3C",
@@ -235,6 +250,9 @@
      "Valgurikas lisapala (VR) (1)",
      ""
     ]
+   ],
+   "gm": [
+    "Üldtoit: [PV] laktoositalumatus"
    ]
   },
   {
@@ -256,7 +274,12 @@
    "jp": 0,
    "vr": 0,
    "mt": "1x manna/hirsi/ riisivaba | 1 lisapala kõhukinnisus | 1 inimene zond (gastrostoom, toitub iseseisvalt)",
-   "ml": []
+   "ml": [],
+   "gm": [
+    "Üldtoit: [DB+PV] diabeet, laktoositalumatus riisivaba",
+    "Üldtoit: gastrostoom/toitu toob ema",
+    "Püreeritud: mannavaba/riisivaba/hirsivaba"
+   ]
   },
   {
    "n": "4A/1",
@@ -282,7 +305,8 @@
      "Täielik piimavaba (2)",
      "Eri dieedid.docx: 2*LV – ei tarbi isegi LV tooteid."
     ]
-   ]
+   ],
+   "gm": []
   },
   {
    "n": "4A/2",
@@ -303,7 +327,8 @@
    "jp": 1,
    "vr": 0,
    "mt": "1 l jogurt tabla võtmiseks",
-   "ml": []
+   "ml": [],
+   "gm": []
   },
   {
    "n": "4A/3",
@@ -324,7 +349,8 @@
    "jp": 2,
    "vr": 0,
    "mt": "1 l jogurt tabla võtmiseks",
-   "ml": []
+   "ml": [],
+   "gm": []
   },
   {
    "n": "Söökla",

@@ -125,7 +125,10 @@ for u in UNITS:
                  # toidulehe LISAMÄRKED (ridu 12-17) ja LISAPALAD (ridu 28-30): ainult arvud, nimesid ei võeta
                  "gv": g(12, "B"), "pn": g(13, "B"), "ved": g(14, "B"), "tpv": g(15, "B"), "tt": g(16, "B"), "me": g(17, "B"),
                  "v": g(28, "B"), "jp": g(29, "B"), "vr": g(30, "B"),
-                 "mt": mask_names(ws["B31"].value), "ml": collect_notes(ws)})   # rida 31 "Eri / märkused": tekst, kus nimed on asendatud sõnaga "inimene" (üks nimi = üks inimene)
+                 "mt": mask_names(ws["B31"].value), "ml": collect_notes(ws),
+                 # "Nimed / märkus" veerg (G6-G8): kogu tekst ilma nimedeta, tekstuuri sildiga (Aleksandr 10.12.2026)
+                 "gm": [f"{lab}: {s}" for cell, lab in (("G6", "Üldtoit"), ("G7", "Pehme"), ("G8", "Püreeritud"))
+                        for s in clean_note(ws[cell].value).split(" | ") if s]})   # rida 31 "Eri / märkused": tekst, kus nimed on asendatud sõnaga "inimene" (üks nimi = üks inimene)
     sookla += sk
     v = ws["E2"].value
     dates[u.replace("-", "/")] = v.strftime("%Y-%m-%d") if hasattr(v, "strftime") else None
