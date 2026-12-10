@@ -51,7 +51,7 @@ li.var .n{font-weight:500}
 .tabs{flex-wrap:wrap}
 .tabs button{flex:1 0 auto;padding:10px 12px;border-radius:12px;border:1px solid var(--accent);font:600 15px system-ui;white-space:nowrap;background:var(--card);color:var(--accent)}
 .tabs button.on{background:var(--accent);color:var(--accent-ink)}
-.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 12px}
+.chips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 12px}
 .chip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
 .chip{cursor:pointer}
 .chip.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
@@ -251,7 +251,7 @@ function sub(val,unit,lunch,pv,noPur,pw){
 let CHIP=null;   // avatud kokkuvõtte-kast (t, p, d, m): puudutades avaneb tabel osakonniti
 function chipPanel(k,T){
   if(!k)return "";
-  const names={t:"Sööjad lõunal",p:"Peenestatud",d:"Suhkruvaba",m:"Piimavaba"};
+  const names={t:"Sööjad lõunal",p:"Peenestatud",d:"Suhkruvaba",m:"Piimavaba",tpv:"Täielikult piimavaba"};
   const rows=DX.filter(d=>(d[k]||0)>0);
   return `<section class="meal"><h3><span>${names[k].toUpperCase()} OSAKONNITI</span></h3><div style="padding:4px 14px 8px"><table class="dtab"><tr><th>Üksus</th><th>${names[k]}</th></tr>`+
     rows.map(d=>{const mk=CURD+"|C"+k+"|"+d.n;return `<tr class="${MK[mk]?"mark":""}" data-mk="${esc(mk)}"><td>${esc(d.n)}</td><td class="pu">${d[k]}</td></tr>`}).join("")+
@@ -259,9 +259,9 @@ function chipPanel(k,T){
 function qView(day){
   DX=effDeps();
   if(!DX.length)return '<div class="empty">Lisa kõigepealt üksused: vajuta „Seaded“.</div>';
-  const T=DX.reduce((a,d)=>({t:a.t+d.t,p:a.p+d.p,m:a.m+d.m,d:a.d+d.d}),{t:0,p:0,m:0,d:0});
+  const T=DX.reduce((a,d)=>({t:a.t+d.t,p:a.p+d.p,m:a.m+d.m,d:a.d+d.d,tpv:a.tpv+(d.tpv||0)}),{t:0,p:0,m:0,d:0,tpv:0});
   const PUX=DX.filter(x=>/^Puhvet/i.test(x.n)).reduce((a,x)=>a+x.t,0), SKX=DX.filter(x=>/^Söökla/i.test(x.n)).reduce((a,x)=>a+x.t,0);
-  let h=(UNL&&SYNC_URL?`<div class="notes" style="margin:0 0 8px"><p>🔓 PIN sees: sinu muudatused lähevad kõikidele kokkadele.</p></div>`:"")+`<div class="chips">${[["t",T.t,"sööjat lõunal"],["p",T.p,"peenestatud"],["d",T.d,"suhkruvaba"],["m",T.m,"piimavaba"]].map(([k,v,n])=>`<div class="chip${CHIP===k?" on":""}" data-chip="${k}"><b>${v}</b><span>${n}</span></div>`).join("")}</div>`+chipPanel(CHIP,T);
+  let h=(UNL&&SYNC_URL?`<div class="notes" style="margin:0 0 8px"><p>🔓 PIN sees: sinu muudatused lähevad kõikidele kokkadele.</p></div>`:"")+`<div class="chips">${[["t",T.t,"sööjat lõunal"],["p",T.p,"peenestatud"],["d",T.d,"suhkruvaba"],["m",T.m,"piimavaba"],["tpv",T.tpv,"täielikult piimavaba"]].map(([k,v,n])=>`<div class="chip${CHIP===k?" on":""}" data-chip="${k}"><b>${v}</b><span>${n}</span></div>`).join("")}</div>`+chipPanel(CHIP,T);
   h+=`<section class="meal"><h3><span>OSAKONNITI</span></h3><div style="padding:4px 14px 8px"><table class="dtab"><tr><th>Üksus</th><th>Sööjaid</th><th>Tk</th><th>Peenest.</th><th>Suhkruv.</th><th>Piimav.</th></tr>`+
     DX.filter(d=>d.t).map(d=>{const mk=CURD+"|T|"+d.n;return `<tr class="${MK[mk]?"mark":""}" data-mk="${esc(mk)}"><td>${esc(d.n)}${NI(d.n)}</td><td>${d.t}</td><td><b>${d.t-d.p}</b></td><td class="pu">${d.p||"–"}</td><td>${d.d||"–"}</td><td>${d.m||"–"}</td></tr>`+(noteOf(d.n).length?`<tr class="nt"><td colspan="6">${noteOf(d.n).join("<br>")}</td></tr>`:"")}).join("")+
     `<tr class="tot"><td>Kokku</td><td>${T.t}</td><td>${T.t-T.p}</td><td>${T.p}</td><td>${T.d}</td><td>${T.m}</td></tr></table></div></section>`;
@@ -295,7 +295,8 @@ function qView(day){
         const sug=SHOW_SUG_KISSELL&&!pure&&!dia&&/KISSELL/i.test(nm)&&!/^KOHUPIIMA(VORM|KOOK)/i.test(n);   // kissell: suhkruvaba rida (suhkruasendajaga), arv väljalt d; kohupiimavormi/-koogi kisselli juures ei ole vaja
         const SG=sug?DX.filter(d=>!/^Puhvet/i.test(d.n)).reduce((a,d)=>a+(d.d||0),0):0;
         const mvOf=d=>(d.mv!==undefined?d.mv:d.m)||0;   // piimavaba, mitte-peenestatud
-        const MV=DX.filter(d=>!/^Puhvet/i.test(d.n)).reduce((a,d)=>a+mvOf(d)-(sug&&dairy?Math.min(mvOf(d),d.b||0):0),0);   // kisselli juures piimavaba ja suhkruvaba ühised lähevad suhkruvaba alla
+        const MV=DX.filter(d=>!/^Puhvet/i.test(d.n)).reduce((a,d)=>a+mvOf(d)-(sug&&dairy?Math.min(mvOf(d),d.b||0):0),0);
+        const TPV=dairy?DX.filter(d=>!/^Puhvet/i.test(d.n)).reduce((a,d)=>a+(d.tpv||0),0):0;   // täielikult piimavaba (ei tarbi ka laktoosivabu), toidulehelt   // kisselli juures piimavaba ja suhkruvaba ühised lähevad suhkruvaba alla
         const noSplit=(/KASTE|KETŠUP|HAPUKOOR|^HK\s*$/i.test(nm)&&[20,30,50].includes(val)&&unit==="g")||/^SALAT|KISSELL|PASTEET|KOHUPIIM\s*$|^VÕI\s*$|(PUDER|HELBED)\s*$|^KAKAO\s*$|^MAISIMANNA\s*$|^(MOOS|TOORMOOS|KEEDIS|MEREVAIK|KOHV|TEE|PIIM|KEEFIR|MAHL|MORSS)\s*$/i.test(nm);   // kastmel peenestatud eraldi ei näidata, läheb kokku
         const deps=DX.filter(d=>lunch||!/^Puhvet/i.test(d.n)).map(d=>[d.n,pure?d.p:dia?d.d:(noPur?d.t-d.p:d.t)]);
         const isPu=nn=>/^Puhvet/i.test(nn);
@@ -306,17 +307,18 @@ function qView(day){
         const calc=puC&&pv!==val&&!pure&&!dia?val+" "+unit+" × "+regC+" + "+pv+" "+unit+" × "+puC:val+" "+unit+" × "+cnt;
         const tag0=pure?'<span class="tag pur">PEENESTATUD</span>':dia?'<span class="tag">DIABEET</span>':"";
         const tag=tag0+(chg?'<span class="tag">MUUDETUD</span>':"");
-        h+=`<li class="qrow" style="display:block" data-nm="${esc(nm)}" data-raw="${esc(raw)}" data-unit="${unit}" data-flags="${[noSplit&&"NS",noPur&&"NP",dairy&&"DY",pure&&"PU",dia&&"DB"].filter(Boolean).join(" ")}"><details><summary><div class="qn">${tag?`<div style="margin-bottom:2px">${tag}</div>`:""}${PW?`<span style="white-space:nowrap">${esc(nm)} <span style="font-weight:500;opacity:.8;font-size:14px">(${PW} g)</span></span>`:esc(nm)}<small>${val?(PW?PW+" g × "+cnt+" = "+fmtQ(cnt*PW,"g")+" <span style='opacity:.75'>(info: "+calc+" = "+fmtQ(tot,unit)+")</span>":calc+" = "+fmtQ(tot,unit))+(pure||dia?"":sub(val,unit,lunch,pv,noPur||noSplit,PW))+(dairy&&MV?`<br><span style="color:var(--warn)">sh piimavaba: ${MV} × ${val} ${unit} = ${fmtQ(MV*val,unit)}</span>`:"")+(SG?`<br><span style="color:var(--sug)">sh suhkruvaba: ${SG} × ${val} ${unit} = ${fmtQ(SG*val,unit)}</span>`:""):"kogus puudub"}</small></div><div class="qt">${val?(PW?fmtQ(cnt*PW,"g"):fmtQ(tot,unit)):"–"}${PW&&val?`<br><small style="font-size:13px;font-weight:600;opacity:.75">${fmtQ(tot,unit)}</small>`:""}</div></summary>`+
+        h+=`<li class="qrow" style="display:block" data-nm="${esc(nm)}" data-raw="${esc(raw)}" data-unit="${unit}" data-flags="${[noSplit&&"NS",noPur&&"NP",dairy&&"DY",pure&&"PU",dia&&"DB"].filter(Boolean).join(" ")}"><details><summary><div class="qn">${tag?`<div style="margin-bottom:2px">${tag}</div>`:""}${PW?`<span style="white-space:nowrap">${esc(nm)} <span style="font-weight:500;opacity:.8;font-size:14px">(${PW} g)</span></span>`:esc(nm)}<small>${val?(PW?PW+" g × "+cnt+" = "+fmtQ(cnt*PW,"g")+" <span style='opacity:.75'>(info: "+calc+" = "+fmtQ(tot,unit)+")</span>":calc+" = "+fmtQ(tot,unit))+(pure||dia?"":sub(val,unit,lunch,pv,noPur||noSplit,PW))+(dairy&&MV?`<br><span style="color:var(--warn)">sh piimavaba: ${MV} × ${val} ${unit} = ${fmtQ(MV*val,unit)}</span>`:"")+(TPV?`<br><span style="color:var(--warn)">sh täielikult piimavaba (ei tarbi ka laktoosivabu): ${TPV} in.</span>`:"")+(SG?`<br><span style="color:var(--sug)">sh suhkruvaba: ${SG} × ${val} ${unit} = ${fmtQ(SG*val,unit)}</span>`:""):"kogus puudub"}</small></div><div class="qt">${val?(PW?fmtQ(cnt*PW,"g"):fmtQ(tot,unit)):"–"}${PW&&val?`<br><small style="font-size:13px;font-weight:600;opacity:.75">${fmtQ(tot,unit)}</small>`:""}</div></summary>`+
           `<div class="qd"><label>Portsjon (menüüs: ${esc(qq)}) <input data-k="${esc(key)}" value="${esc(raw)}" inputmode="decimal"> ${unit}</label>`+(chg?`<button data-reset="${esc(key)}" style="margin:0 0 8px;padding:6px 10px;border-radius:10px;border:1px solid var(--accent);background:var(--card);color:var(--accent);font:600 13px system-ui">Lähtesta menüü väärtusele</button>`:"")+
           (unit==="tk"?`<label>Portsjoni kaal <input data-k="${esc(key+"|g")}" value="${esc(gRaw)}" inputmode="decimal"> g</label>`:"")+
           (puC?`<label>Puhveti portsjon <input data-k="${esc(key+"|pu")}" value="${esc(pRaw)}" inputmode="decimal"> ${unit}</label>`:"")+
           deps.filter(x=>x[1]).map(x=>{const u=DX.find(d=>d.n===x[0])||{}, own=!(pure||dia||isPu(x[0]));
-            const pp=(own&&!noPur&&!noSplit)?(u.p||0):0, ps=(own&&sug)?(u.d||0):0, pm0=(own&&dairy)?mvOf(u):0, pm=(ps&&pm0)?Math.max(0,pm0-(u.b||0)):pm0, main=x[1]-pp-pm-ps, w=wt(x[0]), f=n=>val?(PW?(n*PW/1000).toLocaleString("et",{maximumFractionDigits:2})+" kg ("+(n*w)+" tk)":unit==="g"?(n*w/1000).toLocaleString("et",{maximumFractionDigits:2})+" kg":fmtQ(n*w,unit)):"–";
+            const pp=(own&&!noPur&&!noSplit)?(u.p||0):0, ps=(own&&sug)?(u.d||0):0, pm0=(own&&dairy)?mvOf(u):0, pm=(ps&&pm0)?Math.max(0,pm0-(u.b||0)):pm0, main=x[1]-pp-pm-ps, tp=(own&&dairy)?(u.tpv||0):0, w=wt(x[0]), f=n=>val?(PW?(n*PW/1000).toLocaleString("et",{maximumFractionDigits:2})+" kg ("+(n*w)+" tk)":unit==="g"?(n*w/1000).toLocaleString("et",{maximumFractionDigits:2})+" kg":fmtQ(n*w,unit)):"–";
             const mk=CURD+"|"+key+"|"+x[0], mc=MK[mk]?" mark":"";
-            if(!pp&&!pm&&!ps)return `<div class="ln${mc}" data-mk="${esc(mk)}"><span>${esc(x[0])}${NI(x[0])} <span style="color:var(--mute)">(${x[1]})</span></span><b>${f(x[1])}</b></div>`+NT(x[0]);
+            if(!pp&&!pm&&!ps&&!tp)return `<div class="ln${mc}" data-mk="${esc(mk)}"><span>${esc(x[0])}${NI(x[0])} <span style="color:var(--mute)">(${x[1]})</span></span><b>${f(x[1])}</b></div>`+NT(x[0]);
             return `<div class="ln${mc}" data-mk="${esc(mk)}" style="flex-wrap:wrap;gap:0 8px"><span>${esc(x[0])}${NI(x[0])} <span style="color:var(--mute)">(${main})</span></span><span style="text-align:right"><b>${f(main)}</b>`+
               (pp?` <span style="color:var(--accent);white-space:nowrap">+ peenestatud (${pp}) ${f(pp)}</span>`:"")+
               (pm?` <span style="color:var(--warn);white-space:nowrap">+ piimavaba (${pm}) ${f(pm)}</span>`:"")+
+              (tp?` <span style="color:var(--warn);white-space:nowrap;font-weight:700">· täielikult piimavaba ${tp} in.</span>`:"")+
               (ps?` <span style="color:var(--sug);white-space:nowrap">+ suhkruvaba (${ps}) ${f(ps)}</span>`:"")+`</span></div>`+NT(x[0])}).join("")+`</div></details></li>`});
     });
     h+=`</ul></section>`});
