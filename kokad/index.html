@@ -2,6 +2,7 @@
 <html lang="et">
 <head>
 <meta charset="utf-8">
+<meta name="author" content="Aleksandr Saaroja">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2f6b4f">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -87,6 +88,15 @@ li.var .n{font-weight:500}
 .dtab tr.mark td:first-child{border-left:3px solid #d62828;border-radius:8px 0 0 8px}
 .dtab tr.mark td:last-child{border-right:3px solid #d62828;border-radius:0 8px 8px 0}
 .dtab tr.tot td{font-weight:800;border-top:2px solid var(--line)}
+.copy{max-width:640px;margin:0 auto;padding:6px 16px calc(20px + env(safe-area-inset-bottom));font-size:12px;color:var(--mute);text-align:center}
+.pop{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px}
+.pop .card{background:var(--card);color:var(--ink);border-radius:18px;max-width:560px;width:100%;max-height:85vh;overflow:auto;padding:18px 18px 14px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.pop h2{margin:0 0 4px;font-size:20px}
+.pop .sub2{font-size:13px;color:var(--mute);margin:0 0 12px}
+.pop ul{list-style:none;margin:0 0 12px;padding:0}
+.pop li{padding:8px 0;border-top:1px solid var(--line);display:block}
+.pop li b{color:var(--accent)}
+.pop button{width:100%;padding:12px;border-radius:12px;border:0;background:var(--accent);color:var(--accent-ink);font:700 17px system-ui}
 </style>
 </head>
 <body>
@@ -100,7 +110,7 @@ li.var .n{font-weight:500}
 <div id="inst" style="display:none;margin:8px 12px;padding:10px 12px;border-radius:12px;background:#2f6b4f;color:#fff;font:15px system-ui;text-align:center"></div>
 <nav id="nav" class="tabs"></nav>
 <main id="main"></main>
-<footer style="text-align:center;font-size:12px;color:var(--mute);padding:4px 16px calc(24px + env(safe-area-inset-bottom))">© 2026 Aleksandr Saaroja</footer>
+<footer class="copy">© 2026 Aleksandr Saaroja. Kõik õigused kaitstud.</footer>
 <script>
 let DATA=null;
 // Eridieetide osa on valmis, aga veel avaldamata (Aleksandr: „eridieetidega mõtleme veel“). Lülita true, kui otsustatud.
@@ -364,9 +374,26 @@ function sView(){
 
 // ---- Arvud toidulehelt (osakonnad.json uueneb automaatselt) ----
 let DEPINFO=null;
+
+// ---- Hüpikaken, kui toidulehel muutusid osakondade klientide arvud ----
+function depDiff(oldD,newD){const L=[],om={};oldD.forEach(x=>om[x.n]=x);
+  newD.forEach(x=>{const o=om[x.n];if(!o){L.push([x.n,["uus üksus: "+x.t+" sööjat"]]);return}
+    const ch=[];[["t","sööjaid"],["p","peenestatud"],["d","suhkruvaba"],["m","piimavaba"],["h","päevahoid"]].forEach(([k,lab])=>{const a=o[k]||0,b=x[k]||0;if(a!==b)ch.push(lab+" "+a+" → <b>"+b+"</b> ("+(b>a?"+":"")+(b-a)+")")});
+    if(ch.length)L.push([x.n,ch])});
+  oldD.forEach(o=>{if(!newD.find(x=>x.n===o.n))L.push([o.n,["üksus eemaldatud"]])});
+  return L}
+function showDepPopup(j,L){if(window.POPUP_OPEN)return;window.POPUP_OPEN=true;
+  const tot=a=>a.filter(x=>!/^Puhvet/i.test(x.n)).reduce((s,x)=>s+(x.t||0),0);
+  const seen=LS("iru_seen_deps",null);const was=seen?tot(seen.deps):null,now=tot(j.deps);
+  const d=document.createElement("div");d.className="pop";
+  d.innerHTML=`<div class="card"><h2>🔔 Klientide arvud muutusid</h2><p class="sub2">Toidulehel ${esc(j.updated)}${was!==null?" · sööjaid kokku "+was+" → <b>"+now+"</b>":""}</p><ul>`+
+    L.map(([n,ch])=>`<li><b>${esc(n)}</b>: ${ch.join("; ")}</li>`).join("")+`</ul><button id="popok">Selge</button></div>`;
+  document.body.appendChild(d);
+  d.querySelector("#popok").onclick=()=>{SV("iru_seen_deps",{updated:j.updated,deps:j.deps});d.remove();window.POPUP_OPEN=false}}
 function loadDeps(){fetch("osakonnad.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{
   if(DEPINFO&&DEPINFO.updated===j.updated)return;
   DEPINFO=j;
+  {const seen=LS("iru_seen_deps",null);if(!seen){SV("iru_seen_deps",{updated:j.updated,deps:j.deps})}else if(seen.updated!==j.updated){const L=depDiff(seen.deps,j.deps);if(L.length)showDepPopup(j,L);else SV("iru_seen_deps",{updated:j.updated,deps:j.deps})}}
   const base=LS0("iru_deps_base","");
   if(base!==j.updated){DEPS=j.deps.map(x=>({d:0,...x}));SV("iru_deps",DEPS);try{localStorage.setItem("iru_deps_base",j.updated)}catch(e){}}
   applyShared();render();syncGet()}).catch(()=>{})}
