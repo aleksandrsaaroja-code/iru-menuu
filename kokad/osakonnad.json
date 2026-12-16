@@ -1,18 +1,18 @@
 {
- "updated": "25.11.2026 10:46",
+ "updated": "15.12.2026 10:20",
  "puhvet": 70,
  "puhvet_w": 46,
  "dates": {
-  "1A": "2026-11-24",
+  "1A": "2026-12-11",
   "2A/1": "2026-11-13",
   "2A/2": "2026-10-22",
   "2A/3": "2026-10-09",
-  "2B": "2026-11-25",
+  "2B": "2026-12-15",
   "2D": "2026-10-26",
-  "3A": "2026-11-24",
+  "3A": "2026-12-11",
   "3B": "2026-09-16",
-  "3C": "2026-11-19",
-  "3D": "2026-10-12",
+  "3C": "2026-12-11",
+  "3D": "2026-12-14",
   "4A/1": "2026-11-10",
   "4A/2": "2026-11-10",
   "4A/3": "2026-11-10"
@@ -21,10 +21,10 @@
   {
    "n": "1A",
    "t": 29,
-   "p": 4,
+   "p": 3,
    "m": 2,
    "mv": 1,
-   "d": 2,
+   "d": 4,
    "b": 0,
    "h": 0,
    "gv": 0,
@@ -42,7 +42,8 @@
      "Valgurikas lisapala (VR) (1)",
      ""
     ]
-   ]
+   ],
+   "gm": []
   },
   {
    "n": "2A/1",
@@ -62,18 +63,26 @@
    "v": 0,
    "jp": 1,
    "vr": 0,
-   "mt": "",
+   "mt": "1 keefir",
    "ml": [
     [
      "Täielik piimavaba (1)",
      ""
+    ],
+    [
+     "lisandina keefir",
+     "",
+     1
     ]
+   ],
+   "gm": [
+    "Püreeritud: lisandina keefir"
    ]
   },
   {
    "n": "2A/2",
    "t": 13,
-   "p": 2,
+   "p": 3,
    "m": 1,
    "mv": 1,
    "d": 2,
@@ -89,7 +98,8 @@
    "jp": 0,
    "vr": 0,
    "mt": "",
-   "ml": []
+   "ml": [],
+   "gm": []
   },
   {
    "n": "2A/3",
@@ -115,12 +125,13 @@
      "Valgurikas lisapala (VR) (1)",
      ""
     ]
-   ]
+   ],
+   "gm": []
   },
   {
    "n": "2B",
    "t": 20,
-   "p": 4,
+   "p": 3,
    "m": 3,
    "mv": 2,
    "d": 4,
@@ -135,33 +146,38 @@
    "v": 3,
    "jp": 3,
    "vr": 0,
-   "mt": "(dieet) tähendab mahe dieet?",
-   "ml": []
+   "mt": "",
+   "ml": [],
+   "gm": []
   },
   {
    "n": "2D",
    "t": 19,
-   "p": 2,
+   "p": 4,
    "m": 2,
-   "mv": 2,
+   "mv": 1,
    "d": 3,
    "b": 0,
    "h": 0,
    "gv": 0,
    "pn": 0,
    "ved": 0,
-   "tpv": 3,
+   "tpv": 2,
    "tt": 0,
    "me": 0,
    "v": 2,
    "jp": 2,
    "vr": 0,
-   "mt": "",
+   "mt": "2x isegi mitte LV tooted täiesti piimavaba (üks püreeritud ja teine tavaline) 1x ei söö maksa",
    "ml": [
     [
-     "Täielik piimavaba (3)",
+     "Täielik piimavaba (2)",
      "Eri dieedid.docx: 3*LV – ei tarbi isegi LV tooteid. täiesti piimavaba ja laktoosivaba"
     ]
+   ],
+   "gm": [
+    "Üldtoit: [PV] täiesti piimavaba ja laktoosivaba",
+    "Püreeritud: (neelamisraskused-peab olema täiesti tükivaba, ei sobi üldse tatar, riis), (PV ja LV)"
    ]
   },
   {
@@ -180,10 +196,13 @@
    "tt": 0,
    "me": 0,
    "v": 2,
-   "jp": 2,
+   "jp": 3,
    "vr": 0,
-   "mt": "LISA PEENESTATUD 20:00 jogut",
-   "ml": []
+   "mt": "",
+   "ml": [],
+   "gm": [
+    "Püreeritud: 6 SÖÖDAME"
+   ]
   },
   {
    "n": "3B",
@@ -204,12 +223,13 @@
    "jp": 3,
    "vr": 0,
    "mt": "tatrapuder iga päev 1 ports",
-   "ml": []
+   "ml": [],
+   "gm": []
   },
   {
    "n": "3C",
-   "t": 25,
-   "p": 10,
+   "t": 24,
+   "p": 9,
    "m": 5,
    "mv": 3,
    "d": 5,
@@ -230,11 +250,14 @@
      "Valgurikas lisapala (VR) (1)",
      ""
     ]
+   ],
+   "gm": [
+    "Üldtoit: [PV] laktoositalumatus"
    ]
   },
   {
    "n": "3D",
-   "t": 37,
+   "t": 36,
    "p": 3,
    "m": 4,
    "mv": 4,
@@ -250,8 +273,13 @@
    "v": 0,
    "jp": 0,
    "vr": 0,
-   "mt": "1manna/hirsi/ riisivaba | 1 lisapala kõhukinnisus | 1 inimene zond (gastrostoom, toitub iseseisvalt)",
-   "ml": []
+   "mt": "1x manna/hirsi/ riisivaba | 1 lisapala kõhukinnisus | 1 inimene zond (gastrostoom, toitub iseseisvalt)",
+   "ml": [],
+   "gm": [
+    "Üldtoit: [DB+PV] diabeet, laktoositalumatus riisivaba",
+    "Üldtoit: gastrostoom/toitu toob ema",
+    "Püreeritud: mannavaba/riisivaba/hirsivaba"
+   ]
   },
   {
    "n": "4A/1",
@@ -271,13 +299,14 @@
    "v": 0,
    "jp": 1,
    "vr": 0,
-   "mt": "1 l jogurt tabl. võtmiseks",
+   "mt": "2x LV isegi mitte LV tooted",
    "ml": [
     [
      "Täielik piimavaba (2)",
      "Eri dieedid.docx: 2*LV – ei tarbi isegi LV tooteid."
     ]
-   ]
+   ],
+   "gm": []
   },
   {
    "n": "4A/2",
@@ -298,7 +327,8 @@
    "jp": 1,
    "vr": 0,
    "mt": "1 l jogurt tabla võtmiseks",
-   "ml": []
+   "ml": [],
+   "gm": []
   },
   {
    "n": "4A/3",
@@ -319,7 +349,8 @@
    "jp": 2,
    "vr": 0,
    "mt": "1 l jogurt tabla võtmiseks",
-   "ml": []
+   "ml": [],
+   "gm": []
   },
   {
    "n": "Söökla",

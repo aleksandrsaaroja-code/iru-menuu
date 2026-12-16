@@ -38,3 +38,8 @@ Allikas: toidulehed (X:\Statistika\Toidulehed_2026 UUS.xlsx) → osakonnad.json.
 - Portsjoni kogust (nt kalapala 4 tk → 1 tk) saab äpis päeva kaupa muuta (avatud rea lahter „Portsjon“); kaal EI muutu (portsjon jääb nt 100 g, tk on ainult info). Muudatus kehtib ainult sellel päeval ja selles telefonis, „Lähtesta“ toob menüü väärtuse tagasi.
 - KÕIGIL tükkides (tk) toitudel (banaan, kotlet, pannkook jne) on lahter „Portsjoni kaal (g)“: selle muutmine arvutab kaalu (kg) vastavalt tootele (nt 80 g → 24,64 kg); tk lahter on ainult info. Päeva kaupa, selles telefonis.
 - Ühine salvestus (Google Apps Script, tools/google-skript.gs): PIN-iga (Seaded avatud) tehtud muudatused (osakondade arvud ja portsjonid/kaalud) näevad kõik kokad; kokad ei saa kirjutada. Käsitsi arvud kehtivad, kuni toidulehe andmed päriselt muutuvad. Sünkroon SYNC_URL on kokad/index.html alguses.
+
+- Toidulehe tekstuuritabeli „märkus“ veerust (G6–G8) näidatakse äpis ainult toidu juhiseid (nt „lisandina keefir“), ilma sildita „Üldtoit/Püreeritud“. Dieedi kirjeldusi (PV, DB, laktoos, diabeet, …vaba), söötmist, sondi ega „Sööklas“ märkust ei näidata (Aleksandr 26.11.2026). Punane märgistus on välja lülitatud (SHOW_NEW_RED=false, 26.11.2026).
+- Tarretis (nt KEEFIRITARRETIS, PUUVILJATARRETIS) on menüüs tükina (1TK), aga tüki kaal on 150 g – äpis infoks (Aleksandr 26.11.2026).
+- Nädalate tsükkel nihutati: 30.11.2026 = Nädal 1 (Nädal 5 jäi vahele), edasi 07.12 = 2 jne. Varasemad nädalad vana tsükli järgi (23.11 = 4). (Aleksandr 26.11.2026)
+- Eridieedid äpis ainult toidulehe realt „Eri / märkused“ (rida 31); lisamärked, VR ja märkuste veerg peidus (SHOW_ML=false). (Aleksandr 27.11.2026)
