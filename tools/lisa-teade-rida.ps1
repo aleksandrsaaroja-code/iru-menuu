@@ -37,9 +37,8 @@ try {
       if ($kaitstud) {
         try { $ws.Unprotect() } catch { Write-Host "$nimi : leht on kaitstud PAROOLIGA, jatan vahele"; continue }
       }
-      $ws.Range('A31:G31').Copy() | Out-Null
-      $ws.Range('A32:G32').PasteSpecial(-4122) | Out-Null   # xlPasteFormats (sh uhendatud lahtrid)
-      $xl.CutCopyMode = 0
+      $ws.Range('A31:G31').Copy($ws.Range('A32:G32')) | Out-Null   # vorming (sh uhendatud lahtrid) reast 31
+      try { $xl.CutCopyMode = [Microsoft.Office.Interop.Excel.XlCutCopyMode]::xlCopy; $xl.CutCopyMode = $false } catch {}
       $ws.Range('A32').Value2 = $silt
       $ws.Range('B32').ClearContents() | Out-Null
       if ($kaitstud) {   # sama kaitse tagasi, mis oli: sisu kaitstud, veergude/ridade vormindamine lubatud, parooli ei ole
