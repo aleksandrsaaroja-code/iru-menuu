@@ -43,3 +43,5 @@ Allikas: toidulehed (X:\Statistika\Toidulehed_2026 UUS.xlsx) → osakonnad.json.
 - Tarretis (nt KEEFIRITARRETIS, PUUVILJATARRETIS) on menüüs tükina (1TK), aga tüki kaal on 150 g – äpis infoks (Aleksandr 26.11.2026).
 - Nädalate tsükkel nihutati: 30.11.2026 = Nädal 1 (Nädal 5 jäi vahele), edasi 07.12 = 2 jne. Varasemad nädalad vana tsükli järgi (23.11 = 4). (Aleksandr 26.11.2026)
 - Eridieedid äpis ainult toidulehe realt „Eri / märkused“ (rida 31); lisamärked, VR ja märkuste veerg peidus (SHOW_ML=false). (Aleksandr 27.11.2026)
+
+- Toidulehe lahter B32 igal osakonna lehel = „Teade kööki“ (kiireloomuline). Muutumisel ilmub äpis hüpik „📢 Teade kööki“. Tekst läbib nimede maskeerimise; sagedased lausealgussõnad on lubatud (ALLOW). (Aleksandr 17.12.2026)
