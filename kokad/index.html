@@ -379,6 +379,7 @@ let DEPINFO=null;
 function depDiff(oldD,newD){const L=[],om={};oldD.forEach(x=>om[x.n]=x);
   newD.forEach(x=>{const o=om[x.n];if(!o){L.push([x.n,["uus üksus: "+x.t+" sööjat"]]);return}
     const ch=[];[["t","sööjaid"],["p","peenestatud"],["d","suhkruvaba"],["m","piimavaba"],["h","päevahoid"]].forEach(([k,lab])=>{const a=o[k]||0,b=x[k]||0;if(a!==b)ch.push(lab+" "+a+" → <b>"+b+"</b> ("+(b>a?"+":"")+(b-a)+")")});
+    if((x.tk||"")!==(o.tk||"")&&x.tk)ch.unshift("📢 <b>TEADE KÖÖKI:</b> "+esc(x.tk));   // kiireloomuline teade toidulehelt (lahter B32)
     if(ch.length)L.push([x.n,ch])});
   oldD.forEach(o=>{if(!newD.find(x=>x.n===o.n))L.push([o.n,["üksus eemaldatud"]])});
   return L}
@@ -386,7 +387,7 @@ function showDepPopup(j,L){if(window.POPUP_OPEN)return;window.POPUP_OPEN=true;
   const tot=a=>a.filter(x=>!/^Puhvet/i.test(x.n)).reduce((s,x)=>s+(x.t||0),0);
   const seen=LS("iru_seen_deps",null);const was=seen?tot(seen.deps):null,now=tot(j.deps);
   const d=document.createElement("div");d.className="pop";
-  d.innerHTML=`<div class="card"><h2>🔔 Klientide arvud muutusid</h2><p class="sub2">Toidulehel ${esc(j.updated)}${was!==null?" · sööjaid kokku "+was+" → <b>"+now+"</b>":""}</p><ul>`+
+  d.innerHTML=`<div class="card"><h2>${L.some(([n,ch])=>ch.some(c=>/TEADE KÖÖKI/.test(c)))?"📢 Teade kööki":"🔔 Klientide arvud muutusid"}</h2><p class="sub2">Toidulehel ${esc(j.updated)}${was!==null?" · sööjaid kokku "+was+" → <b>"+now+"</b>":""}</p><ul>`+
     L.map(([n,ch])=>`<li><b>${esc(n)}</b>: ${ch.join("; ")}</li>`).join("")+`</ul><button id="popok">Selge</button></div>`;
   document.body.appendChild(d);
   d.querySelector("#popok").onclick=()=>{SV("iru_seen_deps",{updated:j.updated,deps:j.deps});d.remove();window.POPUP_OPEN=false}}

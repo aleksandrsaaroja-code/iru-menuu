@@ -14,7 +14,8 @@ UNITS = ["1A","2A-1","2A-2","2A-3","2B","2D","3A","3B","3C","3D","4A-1","4A-2","
 
 # Nimede maskeerimine: suure algustähega sõnarühm (nimi, perekonnanimi, initsiaal) = üks inimene.
 # Lubatud suure algustähega sõnad (lause algus, tavasõnad) jäävad; KOGU-SUURTÄHTEDES sõnad jäävad. Privaatsus ees: kahtluse korral maskeeritakse.
-ALLOW = {"Nimed", "Nimi", "Üks", "Kaks", "Kolm", "Neli", "Viis", "Sööb", "Lisa", "Palun", "Ei", "Soovib", "Kuni", "Iga", "Jah", "Eri", "Tavaline", "Peenestatud", "Püreeritud", "Valgurikas", "Piimavaba", "Suhkruvaba", "Insuliin", "Diabeedi", "Diabeetik"}
+NOTICE_CELL = "B32"   # "Teade kööki": lahter igal osakonna lehel (Aleksandr 17.12.2026)
+ALLOW = {"Tuleb", "Täna", "Homme", "Ülehomme", "Külaline", "Külalised", "Lõuna", "Hommik", "Õhtu", "Kell", "Ära", "Pole", "Tellida", "Teade", "Kiire", "Muudatus", "Nimed", "Nimi","Üks", "Kaks", "Kolm", "Neli", "Viis", "Sööb", "Lisa", "Palun", "Ei", "Soovib", "Kuni", "Iga", "Jah", "Eri", "Tavaline", "Peenestatud", "Püreeritud", "Valgurikas", "Piimavaba", "Suhkruvaba", "Insuliin", "Diabeedi", "Diabeetik"}
 _CAP = r"(?:[A-ZÕÄÖÜŠŽ][a-zõäöüšž]+\.?|[A-ZÕÄÖÜŠŽ]\.)"   # Nimi/Perenimi või initsiaal "M."; KOGU-SUURTÄHTEDES sõnad (nt LISA) ei ole nimi
 _NAME_RE = re.compile(r"(?<![A-Za-zÕÄÖÜŠŽõäöüšž])" + _CAP + r"(?:[ ]*" + _CAP + r")*")
 def mask_names(text):
@@ -126,6 +127,7 @@ for u in UNITS:
                  "gv": g(12, "B"), "pn": g(13, "B"), "ved": g(14, "B"), "tpv": g(15, "B"), "tt": g(16, "B"), "me": g(17, "B"),
                  "v": g(28, "B"), "jp": g(29, "B"), "vr": g(30, "B"),
                  "mt": mask_names(ws["B31"].value), "ml": collect_notes(ws),
+                 "tk": mask_names(ws[NOTICE_CELL].value),   # "Teade kööki" (kiireloomuline): äpp näitab hüpikut, kui tekst muutub
                  # "Nimed / märkus" veerg (G6-G8): kogu tekst ilma nimedeta, tekstuuri sildiga (Aleksandr 10.12.2026)
                  "gm": [f"{lab}: {s}" for cell, lab in (("G6", "Üldtoit"), ("G7", "Pehme"), ("G8", "Püreeritud"))
                         for s in clean_note(ws[cell].value).split(" | ") if s]})   # rida 31 "Eri / märkused": tekst, kus nimed on asendatud sõnaga "inimene" (üks nimi = üks inimene)
