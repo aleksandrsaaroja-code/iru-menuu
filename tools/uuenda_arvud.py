@@ -127,7 +127,7 @@ for u in UNITS:
                  "gv": g(12, "B"), "pn": g(13, "B"), "ved": g(14, "B"), "tpv": g(15, "B"), "tt": g(16, "B"), "me": g(17, "B"),
                  "v": g(28, "B"), "jp": g(29, "B"), "vr": g(30, "B"),
                  "mt": mask_names(ws["B31"].value), "ml": collect_notes(ws),
-                 "tk": mask_names(ws[NOTICE_CELL].value),   # "Teade kööki" (kiireloomuline): äpp näitab hüpikut, kui tekst muutub
+                 "tk": re.sub(r"\s+", " ", str(ws[NOTICE_CELL].value or "")).strip()[:400],   # "Teade kööki" (kiireloomuline): äpp näitab hüpikut, kui tekst muutub
                  # "Nimed / märkus" veerg (G6-G8): kogu tekst ilma nimedeta, tekstuuri sildiga (Aleksandr 10.12.2026)
                  "gm": [f"{lab}: {s}" for cell, lab in (("G6", "Üldtoit"), ("G7", "Pehme"), ("G8", "Püreeritud"))
                         for s in clean_note(ws[cell].value).split(" | ") if s]})   # rida 31 "Eri / märkused": tekst, kus nimed on asendatud sõnaga "inimene" (üks nimi = üks inimene)
