@@ -41,6 +41,24 @@ def mask_names(text):
     t = " | ".join(s for s in segs if s)
     return re.sub(r"\s+", " ", t).replace(" .", ".").strip()[:400]
 
+def mask_notice(text):
+    """"Teade kooki" (B32): lause esimene sona jaab alles (ka suure algustahega), ulejaanud nimed maskeeritakse nagu mujal.
+    Kahe suure algustahega soona paar ("Maria Tamm") on nimi ja maskeeritakse. Risk: uksiknimi lause alguses jaab nahtavale (Aleksandr valis 17.12.2026)."""
+    if text is None or not str(text).strip():
+        return ""
+    out = []
+    for seg in re.split(r"(?<=[.!?|])\s+", str(text).strip()):
+        m = re.match(r"^([A-ZÕÄÖÜŠŽ][a-zõäöüšž]+)(?![\w.])(?!\s+[A-ZÕÄÖÜŠŽ])", seg)
+        if m:
+            low = seg[0].lower() + seg[1:]
+            r = mask_names(low)
+            if r.startswith(low[:len(m.group(1))]):
+                r = r[0].upper() + r[1:]
+            out.append(r)
+        else:
+            out.append(mask_names(seg))
+    return re.sub(r"\s+", " ", " ".join(x for x in out if x)).strip()[:400]
+
 # LISAMÄRKED (read 12-17) ja LISAPALAD (28-30): arv + kõrvalolev tekst (veerud C-G), nimed maskeeritud
 ROW_LABELS = {12: "Gluteenivaba", 13: "Puriinivaene", 14: "Vedel / sond", 15: "Täielik piimavaba", 16: "Taimetoit", 17: "Muu eridieet",
               30: "Valgurikas lisapala (VR)"}   # võileib (28) ja tops (29) on eraldi sakis Tops/Võileib, märkustesse ei panda
@@ -127,7 +145,7 @@ for u in UNITS:
                  "gv": g(12, "B"), "pn": g(13, "B"), "ved": g(14, "B"), "tpv": g(15, "B"), "tt": g(16, "B"), "me": g(17, "B"),
                  "v": g(28, "B"), "jp": g(29, "B"), "vr": g(30, "B"),
                  "mt": mask_names(ws["B31"].value), "ml": collect_notes(ws),
-                 "tk": mask_names(ws[NOTICE_CELL].value),   # "Teade kööki" (kiireloomuline): äpp näitab hüpikut, kui tekst muutub
+                 "tk": mask_notice(ws[NOTICE_CELL].value),   # "Teade kööki" (kiireloomuline): äpp näitab hüpikut, kui tekst muutub
                  # "Nimed / märkus" veerg (G6-G8): kogu tekst ilma nimedeta, tekstuuri sildiga (Aleksandr 10.12.2026)
                  "gm": [f"{lab}: {s}" for cell, lab in (("G6", "Üldtoit"), ("G7", "Pehme"), ("G8", "Püreeritud"))
                         for s in clean_note(ws[cell].value).split(" | ") if s]})   # rida 31 "Eri / märkused": tekst, kus nimed on asendatud sõnaga "inimene" (üks nimi = üks inimene)
