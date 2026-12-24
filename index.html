@@ -46,7 +46,22 @@ li.var .n{font-weight:500}
 .notes p{margin:4px 0}
 .empty{text-align:center;color:var(--mute);padding:40px 0}
 .wk{font-size:13px;opacity:.9}
+
+/* JOULUTEEMA: kehtib 20.12-27.12, ulejaanud ajal automaatselt tavaline */
+html.xmas{--accent:#1f5a40;--chip:#fdecea;--xred:#b3261e;--xgold:#e9b84a}
+@media (prefers-color-scheme:dark){html.xmas{--accent:#4fae7f;--chip:#3a1f1d;--xred:#ff8a80}}
+html.xmas header{background:linear-gradient(180deg,#163f2e,#245c43);color:#fff;position:sticky;overflow:hidden}
+html.xmas header::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(circle,#fff 1.2px,transparent 1.6px),radial-gradient(circle,#fff 1px,transparent 1.4px);background-size:46px 46px,29px 29px;background-position:0 0,13px 17px;animation:xsnow 14s linear infinite}
+html.xmas header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:7px;background:radial-gradient(circle at 7px 3px,#e9b84a 3px,transparent 3.5px) 0 0/56px 7px,radial-gradient(circle at 21px 3px,#ff5a4f 3px,transparent 3.5px) 0 0/56px 7px,radial-gradient(circle at 35px 3px,#8fd3ff 3px,transparent 3.5px) 0 0/56px 7px,radial-gradient(circle at 49px 3px,#9be37a 3px,transparent 3.5px) 0 0/56px 7px}
+html.xmas header>*{position:relative}
+html.xmas h1::after{content:"  ·  Häid pühi!";font-weight:600;color:#e9b84a;font-size:14px}
+html.xmas .day.sel{color:var(--xred)}
+html.xmas .meal h3{color:var(--xred)}
+html.xmas .meal.now{border-color:var(--xred);box-shadow:0 0 0 2px var(--xred)}
+@keyframes xsnow{from{background-position:0 0,13px 17px}to{background-position:0 460px,13px 307px}}
+@media (prefers-reduced-motion:reduce){html.xmas header::before{animation:none}}
 </style>
+<script>(function(){var d=new Date(),m=d.getMonth(),n=d.getDate();if(m==11&&n>=20&&n<=27){document.documentElement.classList.add("xmas");var t=document.querySelector('meta[name="theme-color"]');if(t)t.content="#163f2e";}})();</script>
 </head>
 <body>
 <header>
